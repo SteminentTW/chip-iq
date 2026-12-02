@@ -2,16 +2,16 @@
  "stock_id": "7729",
  "stock_name": "仲恩生醫",
  "market": "興櫃",
- "updated_at": "2026-12-01",
- "generated_at": "2026-12-01T07:27:41+08:00",
+ "updated_at": "2026-12-02",
+ "generated_at": "2026-12-02T10:09:37+08:00",
  "today": {
-  "date": "2026-11-30",
-  "latest_price": 218.5,
-  "avg_price": 213.31,
-  "prev_avg_price": 220.81,
-  "high": 226.0,
-  "low": 208.0,
-  "volume": 622064
+  "date": "2026-12-01",
+  "latest_price": 213.5,
+  "avg_price": 213.01,
+  "prev_avg_price": 213.31,
+  "high": 219.5,
+  "low": 209.0,
+  "volume": 456692
  },
  "capital": {
   "capital_musd": 805.79,
