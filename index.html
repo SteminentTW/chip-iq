@@ -98,6 +98,10 @@
   .filters select{background:#182533;border:1px solid #2b3a4d;color:#e6edf3;font-size:12.5px;
     font-family:inherit;padding:6px 12px;border-radius:20px;max-width:100%;cursor:pointer}
   .filters label{font-size:11.5px;color:#8b9bb0}
+  .filters input[type=search]{background:#182533;border:1px solid #2b3a4d;color:#e6edf3;font-size:12.5px;
+    font-family:inherit;padding:6px 12px;border-radius:20px;width:230px;max-width:100%;outline:none}
+  .filters input[type=search]:focus{border-color:#4da3ff}
+  #traceQn{font-size:11.5px;color:#8b9bb0}
   tr.pick{cursor:pointer}
   tr.sel td{background:#221a1a}
   tr.sel td:first-child{box-shadow:inset 3px 0 0 #ff6b5a}
@@ -296,7 +300,9 @@
     <h2>◎ 個別分點每日淨額 <small>長條＝當日淨額（紅買綠賣），折線＝區間累計</small></h2>
     <div class="filters">
       <label for="traceSel">分點</label>
+      <input id="traceQ" type="search" placeholder="搜尋名稱或代號，如 瑞銀、花旗、1650" autocomplete="off">
       <select id="traceSel"></select>
+      <span id="traceQn"></span>
       <span id="traceRange"></span>
     </div>
     <div class="kpi" id="traceKpi"></div>
@@ -859,6 +865,14 @@ function renderChip(win){
 }
 
 /* ---------- 分點追蹤 ---------- */
+/* 關鍵字搜尋：比對分點名稱與代號，忽略空白、連字號與大小寫（資料裡有「合庫 - 彰化」這種寫法） */
+function traceNorm(t){return String(t||'').replace(/[\s\-－]/g,'').toLowerCase();}
+function traceQ(){return traceNorm(document.getElementById('traceQ').value);}
+function traceHit(r,q){
+  if(!q)return true;
+  return traceNorm(r.name).indexOf(q)>=0||traceNorm(r.code).indexOf(q)>=0
+    ||(r.was||[]).some(function(w){return traceNorm(w).indexOf(q)>=0;});
+}
 function traceRows(code,days){
   var ds=BD.dates.slice(-days),cum=0,out=[];
   ds.forEach(function(d){
@@ -935,11 +949,15 @@ function renderTrace(){
   document.querySelectorAll('#traceRange button').forEach(function(b){
     b.classList.toggle('on',+b.dataset.d===traceDays);
   });
-  var sel=document.getElementById('traceSel');
-  sel.innerHTML=rank.map(function(r){
+  var sel=document.getElementById('traceSel'),q=traceQ(),hits=rank.filter(function(r){return traceHit(r,q);});
+  // 搜尋時選單只留符合的分點；目前選的分點不符合就跳到第一筆符合的
+  if(q&&hits.length&&!hits.some(function(r){return r.code===traceCode;}))traceCode=hits[0].code;
+  sel.innerHTML=(q&&!hits.length)?'<option disabled selected>沒有符合「'+esc(document.getElementById('traceQ').value.trim())+'」的分點</option>'
+    :hits.map(function(r){
     return '<option value="'+r.code+'"'+(r.code===traceCode?' selected':'')+'>'
-      +esc(r.name)+'（'+(r.net>0?'+':'')+nf(r.net)+'）</option>';
+      +esc(r.name)+' '+esc(r.code)+'（'+(r.net>0?'+':'')+nf(r.net)+'）</option>';
   }).join('');
+  document.getElementById('traceQn').textContent=q?(hits.length?hits.length+' 家符合':''):'';
 
   document.getElementById('traceRank').innerHTML=rank.slice(0,20).map(function(r){
     return '<tr class="pick'+(r.code===traceCode?' sel':'')+'" data-c="'+r.code+'">'
@@ -949,7 +967,7 @@ function renderTrace(){
       +'<td class="num" style="color:#8b9bb0">'+r.pct.toFixed(2)+'%</td></tr>';
   }).join('');
   Array.prototype.forEach.call(document.querySelectorAll('#traceRank tr'),function(tr){
-    tr.onclick=function(){traceCode=tr.dataset.c;renderTrace();};
+    tr.onclick=function(){traceCode=tr.dataset.c;document.getElementById('traceQ').value='';renderTrace();};
   });
   var an=aliasNote(a.dates);
   document.getElementById('traceRankTip').innerHTML=
@@ -2107,6 +2125,7 @@ Promise.all([
   document.getElementById('traceSel').onchange=function(){
     traceCode=this.value;renderTrace();
   };
+  document.getElementById('traceQ').oninput=function(){renderTrace();};
 
   var ranges=[[20,'近 20 日'],[60,'近 60 日'],[120,'近 120 日'],[250,'近一年'],[s.length,'全部']];
   document.getElementById('capSel').innerHTML=ranges.map(function(r){
