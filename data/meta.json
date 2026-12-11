@@ -3,15 +3,15 @@
  "stock_name": "仲恩生醫",
  "market": "興櫃",
  "updated_at": "2026-12-11",
- "generated_at": "2026-12-11T11:34:23+08:00",
+ "generated_at": "2026-12-11T14:13:03+08:00",
  "today": {
-  "date": "2026-12-10",
-  "latest_price": 213.5,
-  "avg_price": 210.4,
-  "prev_avg_price": 217.51,
-  "high": 218.5,
-  "low": 204.0,
-  "volume": 404448
+  "date": "2026-12-11",
+  "latest_price": 202.0,
+  "avg_price": 203.23,
+  "prev_avg_price": 210.4,
+  "high": 215.5,
+  "low": 199.0,
+  "volume": 349159
  },
  "capital": {
   "capital_musd": 805.79,
