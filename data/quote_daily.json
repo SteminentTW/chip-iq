@@ -4732,6 +4732,16 @@
    "avg_price": 187.94,
    "trades": 726,
    "market_cap": 151.63
+  },
+  {
+   "date": "2026-12-16",
+   "volume": 1448208,
+   "turnover": 249725798,
+   "high": 189.5,
+   "low": 169.5,
+   "avg_price": 172.44,
+   "trades": 1341,
+   "market_cap": 139.13
   }
  ]
 }
