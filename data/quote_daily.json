@@ -4,156 +4,6 @@
  "shares_outstanding": 80682241,
  "series": [
   {
-   "date": "2025-01-02",
-   "volume": 35001,
-   "turnover": 778723,
-   "high": 23.0,
-   "low": 22.1,
-   "avg_price": 22.25,
-   "trades": 15,
-   "market_cap": 17.95
-  },
-  {
-   "date": "2025-01-03",
-   "volume": 110994,
-   "turnover": 2442239,
-   "high": 23.0,
-   "low": 21.3,
-   "avg_price": 22.0,
-   "trades": 80,
-   "market_cap": 17.75
-  },
-  {
-   "date": "2025-01-06",
-   "volume": 87500,
-   "turnover": 1907116,
-   "high": 22.4,
-   "low": 21.0,
-   "avg_price": 21.8,
-   "trades": 79,
-   "market_cap": 17.59
-  },
-  {
-   "date": "2025-01-07",
-   "volume": 68267,
-   "turnover": 1449240,
-   "high": 21.8,
-   "low": 20.9,
-   "avg_price": 21.23,
-   "trades": 41,
-   "market_cap": 17.13
-  },
-  {
-   "date": "2025-01-08",
-   "volume": 37306,
-   "turnover": 794829,
-   "high": 21.6,
-   "low": 21.0,
-   "avg_price": 21.31,
-   "trades": 31,
-   "market_cap": 17.19
-  },
-  {
-   "date": "2025-01-09",
-   "volume": 33281,
-   "turnover": 698068,
-   "high": 21.85,
-   "low": 20.75,
-   "avg_price": 20.97,
-   "trades": 29,
-   "market_cap": 16.92
-  },
-  {
-   "date": "2025-01-10",
-   "volume": 1732,
-   "turnover": 36076,
-   "high": 21.55,
-   "low": 20.75,
-   "avg_price": 20.83,
-   "trades": 7,
-   "market_cap": 16.81
-  },
-  {
-   "date": "2025-01-13",
-   "volume": 50324,
-   "turnover": 1046884,
-   "high": 21.5,
-   "low": 20.1,
-   "avg_price": 20.8,
-   "trades": 47,
-   "market_cap": 16.78
-  },
-  {
-   "date": "2025-01-14",
-   "volume": 24711,
-   "turnover": 513857,
-   "high": 21.2,
-   "low": 20.2,
-   "avg_price": 20.79,
-   "trades": 16,
-   "market_cap": 16.77
-  },
-  {
-   "date": "2025-01-15",
-   "volume": 123961,
-   "turnover": 2464516,
-   "high": 21.15,
-   "low": 19.25,
-   "avg_price": 19.88,
-   "trades": 95,
-   "market_cap": 16.04
-  },
-  {
-   "date": "2025-01-16",
-   "volume": 34225,
-   "turnover": 693273,
-   "high": 21.15,
-   "low": 20.0,
-   "avg_price": 20.26,
-   "trades": 27,
-   "market_cap": 16.35
-  },
-  {
-   "date": "2025-01-17",
-   "volume": 20185,
-   "turnover": 409473,
-   "high": 20.5,
-   "low": 20.0,
-   "avg_price": 20.29,
-   "trades": 20,
-   "market_cap": 16.37
-  },
-  {
-   "date": "2025-01-20",
-   "volume": 21670,
-   "turnover": 441167,
-   "high": 20.55,
-   "low": 20.05,
-   "avg_price": 20.36,
-   "trades": 20,
-   "market_cap": 16.43
-  },
-  {
-   "date": "2025-01-21",
-   "volume": 9022,
-   "turnover": 183402,
-   "high": 20.55,
-   "low": 20.05,
-   "avg_price": 20.33,
-   "trades": 17,
-   "market_cap": 16.4
-  },
-  {
-   "date": "2025-01-22",
-   "volume": 18066,
-   "turnover": 364856,
-   "high": 20.55,
-   "low": 19.9,
-   "avg_price": 20.2,
-   "trades": 20,
-   "market_cap": 16.3
-  },
-  {
    "date": "2025-02-03",
    "volume": 67915,
    "turnover": 1369575,
@@ -4832,6 +4682,16 @@
    "avg_price": 160.49,
    "trades": 285,
    "market_cap": 129.49
+  },
+  {
+   "date": "2026-12-31",
+   "volume": 1446605,
+   "turnover": 219045072,
+   "high": 159.5,
+   "low": 148.5,
+   "avg_price": 151.42,
+   "trades": 1177,
+   "market_cap": 122.17
   }
  ]
 }
